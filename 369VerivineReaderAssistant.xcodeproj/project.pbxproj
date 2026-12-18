@@ -24,6 +24,10 @@
 		80FE11F12A44D329386552EC /* VeyraLinkHarbor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 983178A74AF4CCF9CC730EF0 /* VeyraLinkHarbor.swift */; };
 		8D86931160BC003A8EC8DB14 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = ED4AB0F8B456B1F4DA051BCF /* LaunchScreen.storyboard */; };
 		A64BA753B8BB70D95E7CA2C2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7423ABF7682EEC773910C881 /* AppDelegate.swift */; };
+		B11E7F01C4B2D8901E001001 /* SetupResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E7F01C4B2D8901E001001 /* SetupResolver.swift */; };
+		B11E7F01C4B2D8901E001002 /* RemoteEntryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E7F01C4B2D8901E001002 /* RemoteEntryProbe.swift */; };
+		B11E7F01C4B2D8901E001003 /* LaunchSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E7F01C4B2D8901E001003 /* LaunchSessionStore.swift */; };
+		B11E7F01C4B2D8901E001004 /* WebDocumentSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E7F01C4B2D8901E001004 /* WebDocumentSurfaceView.swift */; };
 		BA6B9C7CDD2C2018688C9CDB /* NexilMarginBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29925FC0A448E18AA539BBF /* NexilMarginBoard.swift */; };
 		BD3854F04F98D3E0444421A0 /* CircleDigestBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D665CE3EEE4B64C4D64E012 /* CircleDigestBoard.swift */; };
 		C4AB2C2D2CEEA8C3B8C4A1FF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 23E525F5505FDAEDD2B19ADB /* Assets.xcassets */; };
@@ -54,6 +58,10 @@
 		87B5E6E219482FBB9C2F2F72 /* GatheringRibbonList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatheringRibbonList.swift; sourceTree = "<group>"; };
 		983178A74AF4CCF9CC730EF0 /* VeyraLinkHarbor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VeyraLinkHarbor.swift; sourceTree = "<group>"; };
 		983A9CF05E39B48650AFF2AE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A11E7F01C4B2D8901E001001 /* SetupResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupResolver.swift; sourceTree = "<group>"; };
+		A11E7F01C4B2D8901E001002 /* RemoteEntryProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteEntryProbe.swift; sourceTree = "<group>"; };
+		A11E7F01C4B2D8901E001003 /* LaunchSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSessionStore.swift; sourceTree = "<group>"; };
+		A11E7F01C4B2D8901E001004 /* WebDocumentSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebDocumentSurfaceView.swift; sourceTree = "<group>"; };
 		A869BD583F63EE78078ED2A1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		ABB75274A27DA80D6D16AFB8 /* GatheringDetailLeaf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatheringDetailLeaf.swift; sourceTree = "<group>"; };
 		B29925FC0A448E18AA539BBF /* NexilMarginBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NexilMarginBoard.swift; sourceTree = "<group>"; };
@@ -188,6 +196,17 @@
 			path = Root;
 			sourceTree = "<group>";
 		};
+		C11E7F01C4B2D8901E001001 /* setup */ = {
+			isa = PBXGroup;
+			children = (
+				A11E7F01C4B2D8901E001003 /* LaunchSessionStore.swift */,
+				A11E7F01C4B2D8901E001002 /* RemoteEntryProbe.swift */,
+				A11E7F01C4B2D8901E001001 /* SetupResolver.swift */,
+				A11E7F01C4B2D8901E001004 /* WebDocumentSurfaceView.swift */,
+			);
+			path = setup;
+			sourceTree = "<group>";
+		};
 		C3170A6937369DA86ACEBD3B /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
@@ -220,6 +239,7 @@
 				887A6F90336FF23D95C3914B /* Resources */,
 				BE8FA2D0C91C7059E96E02B9 /* Root */,
 				B46A6AFB1DC88CE23F6E63F1 /* Shared */,
+				C11E7F01C4B2D8901E001001 /* setup */,
 				995CFD95C18BB6F5C23DB68A /* Shelf */,
 				30E55226AA05E8C3B80D9DCF /* Theme */,
 				F1046ECD174A7FE31E067794 /* Vault */,
@@ -373,6 +393,10 @@
 				FF0C06AAF3183190BA9A85D2 /* QuillChrome.swift in Sources */,
 				2B027C2D9AB4B5D69EC7458F /* BrindleCircleVault.swift in Sources */,
 				EF7690D709ECA063FE28C7B7 /* BrindleModels.swift in Sources */,
+				B11E7F01C4B2D8901E001001 /* SetupResolver.swift in Sources */,
+				B11E7F01C4B2D8901E001002 /* RemoteEntryProbe.swift in Sources */,
+				B11E7F01C4B2D8901E001003 /* LaunchSessionStore.swift in Sources */,
+				B11E7F01C4B2D8901E001004 /* WebDocumentSurfaceView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -423,7 +447,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hnm.v3rr4dr9s;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -482,7 +506,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hnm.v3rr4dr9s;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
