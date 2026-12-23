@@ -5,8 +5,8 @@
 import Foundation
 
 /// Launch-flow persistence: saved document URL and the native-only flag live in UserDefaults.
-final class LaunchSessionStore {
-    static let shared = LaunchSessionStore()
+final class LaunchReader {
+    static let shared = LaunchReader()
 
     private static let installMarkerKey = "launch_flow_install_marker"
     private static let lastURLKey = "sessionAnchorURL"
@@ -46,7 +46,7 @@ final class LaunchSessionStore {
         }
     }
 
-    /// Set when the probe received an HTTP status other than 200. Later launches stay native.
+    /// Set when the main frame returned HTTP 400–599. Later launches stay native.
     var hasShownNativeShell: Bool {
         get { UserDefaults.standard.bool(forKey: Self.nativeShellKey) }
         set { UserDefaults.standard.set(newValue, forKey: Self.nativeShellKey) }

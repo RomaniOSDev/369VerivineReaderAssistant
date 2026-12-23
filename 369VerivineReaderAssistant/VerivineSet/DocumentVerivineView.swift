@@ -5,8 +5,9 @@
 import SwiftUI
 import WebKit
 
-struct WebDocumentSurfaceView: View {
+struct DocumentVerivineView: View {
     let url: URL
+    var onReady: () -> Void
     var onFailure: () -> Void
 
     @State private var webView: WKWebView?
@@ -25,6 +26,7 @@ struct WebDocumentSurfaceView: View {
                     webView: $webView,
                     canGoBack: $canGoBack,
                     isLoading: $isLoading,
+                    onReady: onReady,
                     onFailure: onFailure
                 )
 
@@ -51,7 +53,7 @@ struct WebDocumentSurfaceView: View {
                             .frame(width: 44, height: 44)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 54)
+                .frame(maxWidth: .infinity, minHeight: 54 * 0.85)
                 .background(.ultraThinMaterial)
             }
 
@@ -78,6 +80,7 @@ struct WebDocumentHostRepresentable: UIViewRepresentable {
     @Binding var webView: WKWebView?
     @Binding var canGoBack: Bool
     @Binding var isLoading: Bool
+    var onReady: () -> Void
     var onFailure: () -> Void
 
     func makeCoordinator() -> Coordinator {
@@ -151,6 +154,8 @@ struct WebDocumentHostRepresentable: UIViewRepresentable {
         private weak var attachedWebView: WKWebView?
         private var failureCalled = false
         private var hasRevealedContent = false
+        private var mainFrameReady = false
+        private var didNotifyReady = false
         private var revealTimeoutWork: DispatchWorkItem?
         private var landingPersistWork: DispatchWorkItem?
 
@@ -205,17 +210,20 @@ struct WebDocumentHostRepresentable: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
-            if let httpResponse = navigationResponse.response as? HTTPURLResponse {
-                if LaunchSessionStore.shared.savedLastURL == nil && !failureCalled {
-                    if (400...599).contains(httpResponse.statusCode) {
-                        landingPersistWork?.cancel()
-                        landingPersistWork = nil
-                        failureCalled = true
-                        LaunchSessionStore.shared.hasShownNativeShell = true
-                        decisionHandler(.cancel)
-                        DispatchQueue.main.async { self.parent.onFailure() }
-                        return
-                    }
+            if navigationResponse.isForMainFrame,
+               let httpResponse = navigationResponse.response as? HTTPURLResponse,
+               LaunchReader.shared.savedLastURL == nil,
+               !failureCalled {
+                if httpResponse.statusCode == 200 {
+                    mainFrameReady = true
+                } else if (400...599).contains(httpResponse.statusCode) {
+                    landingPersistWork?.cancel()
+                    landingPersistWork = nil
+                    failureCalled = true
+                    LaunchReader.shared.hasShownNativeShell = true
+                    decisionHandler(.cancel)
+                    DispatchQueue.main.async { self.parent.onFailure() }
+                    return
                 }
             }
             decisionHandler(.allow)
@@ -242,6 +250,13 @@ struct WebDocumentHostRepresentable: UIViewRepresentable {
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
             revealContent()
             publishCanGoBack(webView.canGoBack)
+            notifyReadyIfNeeded()
+        }
+
+        private func notifyReadyIfNeeded() {
+            guard mainFrameReady, !didNotifyReady, !failureCalled else { return }
+            didNotifyReady = true
+            DispatchQueue.main.async { self.parent.onReady() }
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -251,13 +266,13 @@ struct WebDocumentHostRepresentable: UIViewRepresentable {
         }
 
         private func scheduleLandingPersist() {
-            guard LaunchSessionStore.shared.savedLastURL == nil else { return }
+            guard LaunchReader.shared.savedLastURL == nil else { return }
             landingPersistWork?.cancel()
             let work = DispatchWorkItem { [weak self] in
                 guard let self,
-                      LaunchSessionStore.shared.savedLastURL == nil,
+                      LaunchReader.shared.savedLastURL == nil,
                       let url = self.attachedWebView?.url else { return }
-                LaunchSessionStore.shared.savedLastURL = url
+                LaunchReader.shared.savedLastURL = url
             }
             landingPersistWork = work
             DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
@@ -278,17 +293,16 @@ struct WebDocumentHostRepresentable: UIViewRepresentable {
                 return
             }
             revealContent()
-            if LaunchSessionStore.shared.savedLastURL == nil {
+            if LaunchReader.shared.savedLastURL == nil {
                 triggerFailureIfNeeded()
             }
         }
 
         private func triggerFailureIfNeeded() {
-            guard LaunchSessionStore.shared.savedLastURL == nil, !failureCalled else { return }
+            guard LaunchReader.shared.savedLastURL == nil, !failureCalled, !didNotifyReady else { return }
             landingPersistWork?.cancel()
             landingPersistWork = nil
             failureCalled = true
-            LaunchSessionStore.shared.hasShownNativeShell = true
             DispatchQueue.main.async { self.parent.onFailure() }
         }
     }

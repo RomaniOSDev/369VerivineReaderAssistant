@@ -233,6 +233,7 @@ struct QuillEmptyMark: View {
 
 struct BrindleBookmarkBar: View {
     @Binding var lane: Int
+    @Environment(\.colorScheme) private var colorScheme
 
     private let lanes: [(String, String)] = [
         ("Meetings", "calendar"),
@@ -242,35 +243,55 @@ struct BrindleBookmarkBar: View {
     ]
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: 4) {
             ForEach(lanes.indices, id: \.self) { index in
                 Button {
-                    lane = index
+                    withAnimation(.easeOut(duration: 0.22)) {
+                        lane = index
+                    }
                 } label: {
                     VStack(spacing: 4) {
                         Image(systemName: lanes[index].1)
-                            .font(.system(size: 20, weight: .semibold))
+                            .font(.system(size: 18, weight: .semibold))
                         Text(lanes[index].0)
-                            .font(.system(size: 10, weight: .medium))
+                            .font(.system(size: 11, weight: .semibold))
                             .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
-                    .foregroundColor(lane == index ? Color.brindleRibbon : .primary)
+                    .foregroundColor(lane == index ? selectedInk : Color.primary)
                     .frame(maxWidth: .infinity)
-                    .padding(.top, 8)
-                    .padding(.bottom, 2)
+                    .padding(.vertical, 8)
+                    .background {
+                        if lane == index {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color.brindleRibbon)
+                        }
+                    }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(lanes[index].0)
+                .accessibilityAddTraits(lane == index ? .isSelected : [])
             }
         }
-        .padding(.bottom, 4)
+        .padding(6)
         .background(
-            Color.brindleCard.opacity(0.96)
-                .overlay(alignment: .top) {
-                    Rectangle().fill(Color.brindleRibbon.opacity(0.35)).frame(height: 1)
-                }
-                .ignoresSafeArea(edges: .bottom)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color.brindleCard.opacity(0.96))
+                .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.35 : 0.12), radius: 16, y: 6)
         )
+        .overlay(alignment: .top) {
+            Capsule()
+                .fill(Color.brindleInk)
+                .frame(width: 28, height: 4)
+                .offset(y: -2)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+    }
+
+    private var selectedInk: Color {
+        colorScheme == .dark ? Color.brindlePaper : Color.white
     }
 }
 

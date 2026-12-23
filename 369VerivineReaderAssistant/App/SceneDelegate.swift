@@ -4,12 +4,12 @@ import SwiftUI
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
-    private var setupResolver: SetupResolver?
+    private var setupResolver: SetVerivineRes?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: windowScene)
-        setupResolver = SetupResolver(window: window)
+        setupResolver = SetVerivineRes(window: window)
         window?.rootViewController = setupResolver?.resolveEntryViewController()
         window?.makeKeyAndVisible()
     }
